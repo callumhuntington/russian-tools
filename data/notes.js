@@ -2212,7 +2212,7 @@ const NOTES = {
 "sections": [
 {
 "title": "Я из…",
-"ru": "Отку`да вы?",
+"ru": "Отку`да ты? Отку`да вы?",
 "en": "where are you from?",
 "blocks": [
 [
@@ -2256,6 +2256,19 @@ const NOTES = {
 "Ше`ффилд",
 "из Ше`ффилда",
 "from Sheffield"
+]
+]
+],
+[
+"ex",
+[
+[
+"Отку`да ты? — Я из А`нглии. А ты?",
+"Where are you from? (ты) — I'm from England. And you?"
+],
+[
+"Отку`да вы? — Я из По`льши.",
+"Where are you from? (вы) — I'm from Poland."
 ]
 ]
 ]
@@ -2694,6 +2707,10 @@ const NOTES = {
 [
 "p",
 "Men's words in -а or -я change like она: па`па → нет па`пы, де`душка → нет де`душки."
+],
+[
+"p",
+"The same ending comes after 2, 3 and 4: два бра`та, три стола`, две сестры` (две for она words). Plural brothers and sisters after нет: У меня` нет бра`тьев и сестёр. Children: У меня` нет дете`й."
 ]
 ]
 },
