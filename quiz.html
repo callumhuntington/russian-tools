@@ -10,16 +10,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Русский">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="css/fonts.css?v=3.9">
-<link rel="stylesheet" href="css/app.css?v=3.9">
+<link rel="stylesheet" href="css/fonts.css?v=4.0">
+<link rel="stylesheet" href="css/app.css?v=4.0">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="js/icons.js?v=3.9"></script>
-<script src="js/common.js?v=3.9"></script>
-<script src="data/bank.js?v=3.9"></script>
-<script src="data/notes.js?v=3.9"></script>
-<script src="js/notes-view.js?v=3.9"></script>
+<script src="js/icons.js?v=4.0"></script>
+<script src="js/common.js?v=4.0"></script>
+<script src="data/bank.js?v=4.0"></script>
+<script src="data/notes.js?v=4.0"></script>
+<script src="js/notes-view.js?v=4.0"></script>
 <script>
 // Question runner. #review = daily mix · #t-<topic> = one topic · #x-<type> = one exercise type · #t-<topic>-x-<type> = both.
 const TY = Object.fromEntries(TYPES.map(x => [x.id, x]));
@@ -66,8 +66,8 @@ function promptHtml(it) {
     `<div class="dl"><span class="sp">${stress(sp)}</span><span class="ru">${gap(tx)}</span></div>`).join('')}</div>`;
   else if (p.hw) body += `<span class="hw">${esc(p.hw)}</span>`;
   else if (p.big) body += `<span class="big${p.big.length > 9 ? ' long' : ''}">${esc(p.big)}</span>`;
-  else if (p.gap) { const [x, y] = p.gap.split('{}');
-    body += `<span class="ru gapline${plain(p.gap).length > 18 ? ' long' : ''}">${stress(x)}<input class="end-in" id="end" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="ru" enterkeyhint="done" aria-label="ending">${stress(y)}</span>`; }
+  else if (p.gap) { const [x, y] = p.gap.split('{}'), cut = x.lastIndexOf(' ') + 1;
+    body += `<span class="ru gapline${plain(p.gap).length > 18 ? ' long' : ''}">${stress(x.slice(0, cut))}<span class="keep">${stress(x.slice(cut))}<input class="end-in" id="end" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="ru" enterkeyhint="done" aria-label="ending">${stress(y.match(/^[.,!?…]*/)[0])}</span>${stress(y.replace(/^[.,!?…]*/, ''))}</span>`; }
   else if (p.ru) body += `<span class="ru${plain(p.ru).length > 22 ? ' long' : ''}">${gap(p.ru)}</span>`;
   else if (p.en) body += `<span class="en${p.en.length > 40 ? ' long' : ''}">${esc(p.en)}</span>`;
   if (p.sub) body += `<span class="ctx">${t(p.sub)}</span>`;
@@ -75,7 +75,8 @@ function promptHtml(it) {
 }
 
 // Adjective endings use the adjectives notes; everything else uses its topic's notes.
-const notesFor = it => it.type === 'okonch' ? 'prilag' : it.topic;
+const NOTE_OF_TYPE = { okonch: 'prilag', net: 'est', verb: 'glagol', gde: 'gde', vin: 'hochu' };
+const notesFor = it => NOTE_OF_TYPE[it.type] || it.topic;
 
 function show() {
   const it = round[idx], ty = TY[it.type];
@@ -120,6 +121,7 @@ function checkTyped() {
   const shown = document.createElement('span');
   shown.className = 'end ' + (ok ? 'ok' : 'no');
   shown.innerHTML = ok ? esc(it.o[0]) : `<s>${esc(inp.value.trim())}</s>${esc(it.o[0])}`;
+  const keep = inp.closest('.keep'); if (keep) keep.classList.remove('keep');
   inp.replaceWith(shown);
   $('#hint').remove(); $('#checkrow').remove();
   answer(ok ? 0 : -1);

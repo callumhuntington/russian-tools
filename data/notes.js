@@ -3226,5 +3226,637 @@ const NOTES = {
 ],
 "title": "Профессии",
 "en": "jobs"
+},
+"glagol": {
+"intro": "Verbs change their ending for я, ты, он… Two patterns cover most everyday verbs.",
+"sections": [
+{
+"title": "Пе`рвый тип",
+"ru": "-ать: чита`ть.",
+"en": "first pattern: -ать verbs",
+"blocks": [
+[
+"p",
+"Take off -ть and add the endings. The red letters are the endings."
+],
+[
+"table",
+[
+"",
+"чита`ть (read)",
+"рабо`тать (work)"
+],
+[
+[
+"я",
+"чита`{ю}",
+"рабо`та{ю}"
+],
+[
+"ты",
+"чита`{ешь}",
+"рабо`та{ешь}"
+],
+[
+"он, она`",
+"чита`{ет}",
+"рабо`та{ет}"
+],
+[
+"мы",
+"чита`{ем}",
+"рабо`та{ем}"
+],
+[
+"вы",
+"чита`{ете}",
+"рабо`та{ете}"
+],
+[
+"они`",
+"чита`{ют}",
+"рабо`та{ют}"
+]
+]
+],
+[
+"p",
+"The same: знать, понима`ть, де`лать, слу`шать, игра`ть, за`втракать, обе`дать, у`жинать."
+]
+]
+},
+{
+"title": "Второ`й тип",
+"ru": "-ить, -еть: говори`ть.",
+"en": "second pattern: -ить and -еть verbs",
+"blocks": [
+[
+"p",
+"Take off the last three letters (-ить, -еть) and add these endings."
+],
+[
+"table",
+[
+"",
+"говори`ть (speak)",
+"смотре`ть (watch)"
+],
+[
+[
+"я",
+"говор{ю`}",
+"смотр{ю`}"
+],
+[
+"ты",
+"говор{и`шь}",
+"смо`тр{ишь}"
+],
+[
+"он, она`",
+"говор{и`т}",
+"смо`тр{ит}"
+],
+[
+"мы",
+"говор{и`м}",
+"смо`тр{им}"
+],
+[
+"вы",
+"говор{и`те}",
+"смо`тр{ите}"
+],
+[
+"они`",
+"говор{я`т}",
+"смо`тр{ят}"
+]
+]
+],
+[
+"p",
+"The difference from the first pattern is и instead of е, and -ят instead of -ют."
+]
+]
+},
+{
+"title": "Осо`бые",
+"ru": "Три ва`жных глаго`ла.",
+"en": "three special ones",
+"blocks": [
+[
+"table",
+[
+"",
+"жить (live)",
+"люби`ть (love)",
+"хоте`ть (want)"
+],
+[
+[
+"я",
+"живу`",
+"люблю`",
+"хочу`"
+],
+[
+"ты",
+"живёшь",
+"лю`бишь",
+"хо`чешь"
+],
+[
+"он, она`",
+"живёт",
+"лю`бит",
+"хо`чет"
+],
+[
+"мы",
+"живём",
+"лю`бим",
+"хоти`м"
+],
+[
+"вы",
+"живёте",
+"лю`бите",
+"хоти`те"
+],
+[
+"они`",
+"живу`т",
+"лю`бят",
+"хотя`т"
+]
+]
+]
+]
+},
+{
+"title": "Приме`ры",
+"ru": "В жи`зни.",
+"en": "in use",
+"blocks": [
+[
+"ex",
+[
+[
+"Где ты живёшь? — Я живу` в Ше`ффилде.",
+"Where do you live? — I live in Sheffield."
+],
+[
+"Я не понима`ю.",
+"I don't understand."
+],
+[
+"Вы говори`те по-англи`йски?",
+"Do you speak English?"
+],
+[
+"Что ты де`лаешь? — Я чита`ю.",
+"What are you doing? — I'm reading."
+]
+]
+],
+[
+"p",
+"One Russian form covers both English forms: я чита`ю = I read and I am reading."
+]
+]
+},
+{
+"title": "Ловушки",
+"ru": "",
+"en": "traps",
+"blocks": [
+[
+"list",
+[
+"ты always ends in -шь: чита`ешь, говори`шь, хо`чешь.",
+"он and она take the same form: он чита`ет, она` чита`ет.",
+"не goes before the verb: Я не зна`ю.",
+"смотре`ть: the stress moves after я: смотрю`, but смо`тришь, смо`трит…"
+]
+]
+]
+}
+],
+"title": "Я читаю, ты читаешь",
+"en": "verbs"
+},
+"gde": {
+"intro": "Saying where something is: в or на, and the word usually ends in -е.",
+"sections": [
+{
+"title": "В + -е",
+"ru": "Где? В Ло`ндоне.",
+"en": "in…",
+"blocks": [
+[
+"table",
+[
+"",
+"где?"
+],
+[
+[
+"consonant: add -е"
+],
+[
+"Ло`ндон",
+"в Ло`ндон{е}"
+],
+[
+"парк",
+"в па`рк{е}"
+],
+[
+"-а: → -е"
+],
+[
+"Москва`",
+"в Москв{е`}"
+],
+[
+"шко`ла",
+"в шко`л{е}"
+],
+[
+"-й or -ь: → -е"
+],
+[
+"музе`й",
+"в музе`{е}"
+],
+[
+"Неа`поль",
+"в Неа`пол{е}"
+],
+[
+"-ия: → -ии"
+],
+[
+"А`нглия",
+"в А`нгли{и}"
+],
+[
+"Росси`я",
+"в Росси`{и}"
+]
+]
+]
+]
+},
+{
+"title": "В и`ли на?",
+"ru": "Предло`ги.",
+"en": "в or на?",
+"blocks": [
+[
+"p",
+"в for most buildings, towns and countries. на for a few places that are more like events or open spaces. Learn the на words as a group:"
+],
+[
+"table",
+[
+"в",
+"на"
+],
+[
+[
+"в ба`нке, в магази`не",
+"на рабо`те"
+],
+[
+"в шко`ле, в па`рке",
+"на вокза`ле, на по`чте"
+],
+[
+"в теа`тре, в музе`е",
+"на уро`ке, на конце`рте"
+],
+[
+"в гости`нице",
+"на у`лице"
+]
+]
+]
+]
+},
+{
+"title": "Приме`ры",
+"ru": "Где ты?",
+"en": "in use",
+"blocks": [
+[
+"ex",
+[
+[
+"Где ты живёшь? — Я живу` в А`нглии, в Ше`ффилде.",
+"Where do you live? — In England, in Sheffield."
+],
+[
+"Ма`ма на рабо`те.",
+"Mum is at work."
+],
+[
+"Где Том? — Он до`ма.",
+"Where's Tom? — He's at home."
+],
+[
+"Мы в кафе`.",
+"We're in the café."
+]
+]
+]
+]
+},
+{
+"title": "Ловушки",
+"ru": "",
+"en": "traps",
+"blocks": [
+[
+"list",
+[
+"до`ма = at home, with no в.",
+"кафе`, метро`, такси`, кино` never change: в кафе`, в метро`.",
+"в becomes во before some words: во Фра`нции.",
+"где asks where something is; отку`да asks where from."
+]
+]
+]
+}
+],
+"title": "Где? В Лондоне",
+"en": "where"
+},
+"hochu": {
+"intro": "After люблю (I love, I like) and хочу (I want), она words change; он and оно things stay the same.",
+"sections": [
+{
+"title": "Она`: -а → -у",
+"ru": "Я люблю` му`зыку.",
+"en": "она words change",
+"blocks": [
+[
+"table",
+[
+"",
+"я люблю` / я хочу`…"
+],
+[
+[
+"-а: → -у"
+],
+[
+"му`зыка",
+"му`зык{у}"
+],
+[
+"пи`цца",
+"пи`цц{у}"
+],
+[
+"вода`",
+"во`д{у}"
+],
+[
+"-я: → -ю"
+],
+[
+"Росси`я",
+"Росси`{ю}"
+],
+[
+"пе`сня",
+"пе`сн{ю}"
+]
+]
+]
+]
+},
+{
+"title": "Он и оно`: без измене`ний",
+"ru": "Я хочу` чай.",
+"en": "он and оно things stay the same",
+"blocks": [
+[
+"ex",
+[
+[
+"Я хочу` чай и сок.",
+"I'd like tea and juice."
+],
+[
+"Я люблю` спорт и кино`.",
+"I like sport and films."
+],
+[
+"Вы хоти`те ко`фе?",
+"Would you like coffee?"
+]
+]
+]
+]
+},
+{
+"title": "Люби`ть и хоте`ть",
+"ru": "Фо`рмы.",
+"en": "the verb forms",
+"blocks": [
+[
+"table",
+[
+"",
+"люби`ть",
+"хоте`ть"
+],
+[
+[
+"я",
+"люблю`",
+"хочу`"
+],
+[
+"ты",
+"лю`бишь",
+"хо`чешь"
+],
+[
+"он, она`",
+"лю`бит",
+"хо`чет"
+],
+[
+"мы",
+"лю`бим",
+"хоти`м"
+],
+[
+"вы",
+"лю`бите",
+"хоти`те"
+],
+[
+"они`",
+"лю`бят",
+"хотя`т"
+]
+]
+],
+[
+"p",
+"With a verb, use the -ть form: Я люблю` чита`ть. (I like reading.) Я хочу` спать. (I want to sleep.)"
+]
+]
+},
+{
+"title": "Ловушки",
+"ru": "",
+"en": "traps",
+"blocks": [
+[
+"list",
+[
+"The stress can move: вода` → во`ду, зима` → зи`му.",
+"You'll also hear Я хочу` ча`ю (some tea); Я хочу` чай is always right.",
+"Asking politely: Вы хоти`те…? = Would you like…?",
+"Men and animals that are он change too (Я люблю` бра`та): that comes later."
+]
+]
+]
+}
+],
+"title": "Я люблю, я хочу",
+"en": "liking and wanting"
+},
+"vremya": {
+"intro": "Telling the time on the hour, parts of the day, and describing your day.",
+"sections": [
+{
+"title": "Кото`рый час?",
+"ru": "Ско`лько вре`мени?",
+"en": "what time is it?",
+"blocks": [
+[
+"table",
+[
+"",
+""
+],
+[
+[
+"1:00",
+"час"
+],
+[
+"2, 3, 4:00",
+"два, три, четы`ре часа`"
+],
+[
+"5–12:00",
+"пять … двена`дцать часо`в"
+]
+]
+],
+[
+"p",
+"The same pattern as рубль / рубля` / рубле`й and год / го`да / лет. At a time: в + the time: в семь часо`в, в час."
+]
+]
+},
+{
+"title": "Когда`?",
+"ru": "У`тром, днём…",
+"en": "parts of the day",
+"blocks": [
+[
+"table",
+[
+"",
+""
+],
+[
+[
+"у`тром",
+"in the morning"
+],
+[
+"днём",
+"in the afternoon"
+],
+[
+"ве`чером",
+"in the evening"
+],
+[
+"но`чью",
+"at night"
+]
+]
+]
+]
+},
+{
+"title": "Мой день",
+"ru": "Что я де`лаю.",
+"en": "my day",
+"blocks": [
+[
+"ex",
+[
+[
+"Я встаю` в семь часо`в.",
+"I get up at seven."
+],
+[
+"Я за`втракаю.",
+"I have breakfast."
+],
+[
+"Я рабо`таю с девяти`.",
+"I work from nine."
+],
+[
+"Я обе`даю в час.",
+"I have lunch at one."
+],
+[
+"Ве`чером я у`жинаю и смотрю` телеви`зор.",
+"In the evening I have dinner and watch TV."
+],
+[
+"Я ложу`сь спать в оди`ннадцать.",
+"I go to bed at eleven."
+]
+]
+],
+[
+"p",
+"за`втракать, обе`дать, у`жинать follow the first pattern: я за`втракаю, ты за`втракаешь."
+]
+]
+},
+{
+"title": "Ловушки",
+"ru": "",
+"en": "traps",
+"blocks": [
+[
+"list",
+[
+"1:00 is just час, not оди`н час.",
+"часы` means a clock or a watch; час means an hour.",
+"встава`ть is special: я встаю`, ты встаёшь."
+]
+]
+]
+}
+],
+"title": "Который час? Мой день",
+"en": "the time; my day"
 }
 };

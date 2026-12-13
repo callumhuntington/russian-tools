@@ -2720,6 +2720,187 @@ const PASSAGES = [
   ]
  },
  {
+  "id": "moy_den",
+  "topic": "vremya",
+  "title": "Мой день",
+  "difficulty": "verbs, time, где",
+  "intro": "Tom writes about a normal day in St Petersburg.",
+  "dialogue": [
+   {
+    "speaker": "",
+    "text": "Меня зовут Том. Я живу в Санкт-Петербурге. Я студент, и я немного работаю в кафе."
+   },
+   {
+    "speaker": "",
+    "text": "Утром я встаю в семь часов. Я завтракаю дома: я люблю кашу и чёрный кофе."
+   },
+   {
+    "speaker": "",
+    "text": "В девять часов я в университете. Я слушаю и читаю. Я понимаю не всё, но много!"
+   },
+   {
+    "speaker": "",
+    "text": "Днём я обедаю в кафе. Я хочу пиццу, но обычно ем суп."
+   },
+   {
+    "speaker": "",
+    "text": "Вечером я на работе. Я работаю в кафе «Самовар». Катя тоже работает там."
+   },
+   {
+    "speaker": "",
+    "text": "Ночью я дома. Я смотрю фильм или читаю книгу. Я ложусь спать в одиннадцать часов."
+   }
+  ],
+  "vocab": {
+   "живу": "I live",
+   "санкт-петербурге": "St Petersburg (в — in)",
+   "студент": "student",
+   "немного": "a little",
+   "работаю": "I work",
+   "утром": "in the morning",
+   "встаю": "I get up",
+   "семь": "seven",
+   "часов": "o'clock (семь часов — seven o'clock)",
+   "завтракаю": "I have breakfast",
+   "дома": "at home",
+   "люблю": "I love, I like",
+   "кашу": "porridge (каша → люблю кашу)",
+   "чёрный": "black",
+   "кофе": "coffee",
+   "девять": "nine",
+   "университете": "university (в — at)",
+   "слушаю": "I listen",
+   "читаю": "I read",
+   "понимаю": "I understand",
+   "не": "not",
+   "всё": "everything",
+   "много": "a lot",
+   "днём": "in the afternoon",
+   "обедаю": "I have lunch",
+   "кафе": "café",
+   "хочу": "I want",
+   "пиццу": "pizza (пицца → хочу пиццу)",
+   "обычно": "usually",
+   "ем": "I eat",
+   "суп": "soup",
+   "вечером": "in the evening",
+   "работе": "work (на работе — at work)",
+   "тоже": "also",
+   "работает": "works",
+   "там": "there",
+   "ночью": "at night",
+   "смотрю": "I watch",
+   "фильм": "film",
+   "или": "or",
+   "книгу": "book (книга → читаю книгу)",
+   "ложусь": "I lie down (ложусь спать — I go to bed)",
+   "спать": "to sleep",
+   "одиннадцать": "eleven"
+  },
+  "keywords": [
+   {
+    "rus": "утром, днём, вечером, ночью",
+    "eng": "morning, afternoon, evening, night"
+   },
+   {
+    "rus": "в семь часов",
+    "eng": "at seven o'clock"
+   },
+   {
+    "rus": "Я встаю / завтракаю / обедаю",
+    "eng": "I get up / have breakfast / have lunch"
+   },
+   {
+    "rus": "на работе, дома",
+    "eng": "at work, at home"
+   },
+   {
+    "rus": "Я ложусь спать",
+    "eng": "I go to bed"
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does Tom get up?",
+    "opts": [
+     "at seven",
+     "at nine",
+     "at eleven",
+     "at one"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Где Том завтракает?",
+    "opts": [
+     "дома",
+     "в кафе",
+     "в университете",
+     "на работе"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Tom like for breakfast?",
+    "opts": [
+     "porridge and black coffee",
+     "pizza and tea",
+     "soup and bread",
+     "pancakes"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tom understands everything at university.",
+    "opts": [
+     "Правда",
+     "Неправда"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Что Том хочет днём?",
+    "opts": [
+     "пиццу",
+     "суп",
+     "кашу",
+     "кофе"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Где Том вечером?",
+    "opts": [
+     "на работе",
+     "дома",
+     "в университете",
+     "в театре"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who also works at the café?",
+    "opts": [
+     "Katya",
+     "Olga Petrovna",
+     "Dima",
+     "nobody"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Когда Том ложится спать?",
+    "opts": [
+     "в одиннадцать часов",
+     "в семь часов",
+     "в девять часов",
+     "в час"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
   "id": "metro_conversation",
   "title": "Разговор в метро",
   "difficulty": "easy",
