@@ -277,3 +277,92 @@ body.noscroll { overflow: hidden; }
 .top.stack .right { grid-column: 2; }
 .prompt .keep { white-space: nowrap; }
 .prompt .end { overflow-wrap: anywhere; }
+
+/* Whole words and sentences to type */
+.end-in.word { width: 8.5em; max-width: 100%; font-size: 18px; }
+.end-in.line { width: 100%; font-size: 20px; padding: 5px 8px; text-align: left; margin: 0; font-family: 'Onest', sans-serif; }
+.prompt > .end-in.line { margin-top: 16px; text-align: center; }
+.prompt > .end { display: inline-block; margin-top: 14px; font-family: 'Onest', sans-serif; font-size: 24px; line-height: 1.35; }
+.prompt .lines.wide { display: block; }
+.lines.wide .dl { display: flex; align-items: baseline; gap: 4px; padding: 4px 0; }
+.lines.wide .dl > .ru { flex: 1; min-width: 0; line-height: 1.6; }
+.prompt .red { color: var(--accent); }
+.prompt .lines.wide .dl .ru { font-size: 23px; line-height: 1.45; }
+.prompt .lines.wide .end-in { font-size: 20px; }
+
+/* Pictures */
+.cdot { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; border: 1px solid var(--rule); vertical-align: -0.1em; margin-right: 6px; flex: none; }
+.cdot.big { width: 26px; height: 26px; vertical-align: -5px; margin-right: 9px; border-width: 1.5px; }
+.cdot.opt-dot { width: 30px; height: 30px; border-width: 1.5px; margin: 0; align-self: center; }
+.late { display: none; }
+.opts.done .late { display: inline; align-self: center; }
+.prompt .ctx.ask { font-size: 17px; font-style: normal; color: var(--ink); margin-top: 12px; }
+.prompt .flagpic { display: block; width: 148px; margin: 4px auto 0; }
+.flagpic svg { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 4px; }
+.pics { display: flex; justify-content: center; align-items: flex-end; gap: 14px; flex-wrap: wrap; min-height: 84px; }
+.pics.coins { gap: 8px; max-width: 260px; margin: 0 auto; align-items: center; min-height: 60px; }
+.pw { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px 7px; border-bottom: 3px solid transparent; }
+.pics.coins .pw { padding: 0; border: none; }
+.pw.u { border-bottom-color: var(--accent); }
+.pw.d { color: #cdc7ba; }
+.pi { position: relative; display: block; }
+.pi svg { display: block; width: 100%; height: 100%; }
+.pi .xx { position: absolute; inset: -4%; width: 108%; height: 108%; }
+.pi .xx path { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.ptx { font-size: 15px; white-space: nowrap; }
+.bigtx { font-size: 21px; white-space: nowrap; padding: 14px 2px 8px; }
+.coin { width: 42px; height: 42px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: 21px; line-height: 1; }
+.pen { display: block; } .pen path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.tree { display: block; width: 100%; margin: 0 auto; }
+.tree .ln { fill: none; stroke: #b9b2a4; stroke-width: 1.3; }
+.tree g { fill: #cdc7ba; } .tree g.me { fill: var(--ink); } .tree g.hi { fill: var(--accent); }
+.tree text { fill: #fff; font: 500 11px 'Onest', sans-serif; text-anchor: middle; }
+.opt:has(.opt-dot) { align-items: center; }
+.clock { display: block; width: 136px; margin: 0 auto; }
+.clock circle { fill: none; stroke: var(--ink); stroke-width: 2.2; } .clock .c { fill: var(--accent); stroke: none; }
+.clock path { fill: none; stroke: var(--ink); stroke-linecap: round; } .clock .tk { stroke-width: 1.4; } .clock .hm { stroke-width: 2.4; } .clock .hh { stroke: var(--accent); stroke-width: 4; }
+.clock text { font: 500 11px 'DM Sans', sans-serif; text-anchor: middle; fill: var(--ink); }
+
+.prompt .en .ru { font-size: inherit; }
+/* Endings explained after an answer */
+.info .val .mix, .steps { font-size: 15px; line-height: 1.45; }
+.steps { padding-left: 18px; } .steps li { margin: 2px 0; } .steps li::marker { color: var(--dim); font-size: 13px; }
+.erow { width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 14px; }
+.erow th { font-weight: 400; font-size: 12px; color: var(--dim); text-align: left; padding: 3px 4px; }
+.erow td { padding: 4px; border-top: 1px solid var(--rule); }
+.erow .on { background: #fbeae8; } .erow th.on { color: var(--accent); border-radius: 6px 6px 0 0; } .erow td.on { border-radius: 0 0 6px 6px; }
+.tlink { color: var(--accent); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px 0; background: none; border: none; }
+.nt.wide { font-size: 13.5px; } .nt.wide td, .nt.wide th { padding-left: 2px; padding-right: 2px; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 8px 0; }
+.cgrid > div { display: flex; align-items: center; padding: 5px 0; min-width: 0; }
+.cgrid .cdot.big { width: 34px; height: 34px; margin-right: 10px; }
+.cgrid .ru { display: block; font-size: 17px; line-height: 1.25; } .cgrid .en { display: block; color: var(--dim); font-style: italic; font-size: 13px; }
+
+/* «Вы выбрали» with its picture */
+.pk { display: flex; align-items: center; gap: 10px; }
+.tree g.pk { display: inline; fill: #fff; stroke: var(--accent); stroke-width: 1.8; }
+
+/* Pictures next to words (js/visuals.js) */
+.vis { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; flex: none; color: inherit; vertical-align: middle; }
+.vis svg { display: block; width: 26px; height: auto; } .vis .cdot { width: 24px; height: 24px; margin: 0; border-width: 1.5px; }
+.vis.v-flag svg { width: 28px; border: 1px solid var(--rule); border-radius: 3px; }
+.vis svg.v-week { width: 46px; } .v-week rect { fill: #cdc7ba; } .v-week .on { fill: var(--accent); }
+.v-month rect { fill: #fff; stroke: var(--ink); stroke-width: 1.4; } .v-month path { fill: var(--accent); } .v-month text { font: 500 11px 'DM Sans', sans-serif; text-anchor: middle; fill: var(--ink); }
+.vis.v-num { font: 500 17px/1.2 'DM Sans', sans-serif; }
+.vis svg.clock { width: 28px; height: 28px; margin: 0; background: #fff; border-radius: 50%; } .vis svg.clock text, .vis svg.clock .tk { display: none; } .vis svg.clock .hm, .vis svg.clock .hh { stroke-width: 7; } .vis svg.clock circle:first-child { stroke-width: 6; }
+.ov { margin: -5px 0 -5px auto; align-self: center; flex: none; display: flex; } .ov.later { visibility: hidden; } .opts.done .ov { visibility: visible; }
+.opts.done .opt:not(.right):not(.wrong) { opacity: 1; color: var(--dim); } .opt.wrong .vis { color: var(--ink); }
+.pv { display: block; margin: 0 0 8px; } .pv .vis svg { width: 56px; } .pv .vis svg.v-week { width: 92px; } .pv .vis svg.clock { height: 56px; }
+.ctx .vis { margin-left: 8px; font-style: normal; color: var(--ink); }
+.num { font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.vgrid { display: grid; grid-auto-flow: column; gap: 2px 12px; margin: 8px 0; }
+.vgrid > div { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0; } .vgrid > div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.vgrid .ru { display: block; font-size: 16px; line-height: 1.25; } .vgrid .en { display: block; color: var(--dim); font-style: italic; font-size: 13px; }
+.vgrid > div:has(.v-num) { gap: 8px; } .vgrid .v-num + span .ru { font-size: 15.5px; letter-spacing: -0.01em; }
+.nt tr:has(.vcell) td { vertical-align: middle; }
+.vgrid .v-num { min-width: 34px; font-size: 19px; color: var(--accent); justify-content: flex-end; } .vgrid .vis svg:not(.v-week):not(.clock) { width: 30px; } .vgrid .vis svg.clock { width: 34px; height: 34px; }
+.vcell { display: flex; align-items: center; gap: 8px; } .vcell .v-num { min-width: 24px; color: var(--accent); }
+.tree text.n { fill: var(--ink); font: 500 10.5px 'DM Sans', sans-serif; }
+.tkey { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; list-style: none; counter-reset: k; margin: 8px 0; padding: 0; font-size: 15px; line-height: 1.3; }
+.tkey li { counter-increment: k; position: relative; padding-left: 24px; overflow-wrap: anywhere; } .tkey li::before { content: counter(k) '.'; position: absolute; left: 0; width: 19px; text-align: right; color: var(--dim); font-size: 13px; line-height: 20px; }
+.tkey .ru, .tkey .en { display: block; } .tkey .en { color: var(--dim); font-style: italic; font-size: 13px; }

@@ -11,18 +11,31 @@ function mixedRun(s) {
   while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + `<span class="ru">${stress(m[0])}</span>`; last = m.index + m[0].length; }
   return out + esc(s.slice(last));
 }
+// "@word" or "@key|word": the word with its picture.
+function visCell(x) {
+  if (x[0] !== '@') return mixed(x);
+  const [k, w] = x.slice(1).split('|');
+  return `<span class="vcell">${visual(k.replace(/[{}]/g, ''))}<span>${mixed(w || k)}</span></span>`;
+}
 function noteBlock(b) {
   const [kind, a, c] = b;
   if (kind === 'p') return `<p class="np">${mixed(a)}</p>`;
   if (kind === 'steps') return `<ol class="nl">${a.map(x => `<li>${mixed(x)}</li>`).join('')}</ol>`;
   if (kind === 'list') return `<ul class="nl">${a.map(x => `<li>${mixed(x)}</li>`).join('')}</ul>`;
+  if (kind === 'colors') return `<div class="cgrid">${a.map(([ru, en]) => `<div>${dot(en, 'big')}<span><span class="ru">${stress(ru)}</span><span class="en">${esc(en)}</span></span></div>`).join('')}</div>`;
+  // Words with their pictures, read down the columns.
+  if (kind === 'vis') return `<div class="vgrid" style="grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:repeat(${Math.ceil(a.length / c)},auto)">${a.map(([ru, en, k]) =>
+    `<div>${visual(k || ru)}<span><span class="ru">${stress(ru)}</span>${en ? `<span class="en">${mixed(en)}</span>` : ''}</span></div>`).join('')}</div>`;
+  if (kind === 'tree') return treeSvg(a, [], null, c);
+  if (kind === 'key') return `<ol class="tkey" style="grid-template-rows:repeat(${Math.ceil(a.length / 2)},auto)">${a.map(([ru, en]) => `<li><span class="ru">${stress(ru)}</span><span class="en">${esc(en)}</span></li>`).join('')}</ol>`;
+  if (kind === 'link') return `<div class="btns centre"><button class="pill" type="button" onclick="openNotes('${a}')">${icon('vocab')}${esc(c)}</button></div>`;
   if (kind === 'ex') return `<div class="nex">${a.map(([ru, en]) => `<div class="r"><span class="ru">${stress(ru)}</span><span class="en">${mixed(en)}</span></div>`).join('')}</div>`;
   if (kind === 'table') {
     const lab = a[0] === '' && a.length > 2 ? ' lab' : '', wide = a.length >= 5 ? ' wide' : a.length === 4 ? ' four' : '';
     const head = a.some(h => h) ? `<tr>${a.map(h => `<th>${mixed(h)}</th>`).join('')}</tr>` : '';
     return `<div class="ntw"><table class="nt${lab}${wide}">${head}${c.map(r => r.length === 1 && a.length > 1
       ? `<tr class="grp"><td colspan="${a.length}">${mixed(r[0])}</td></tr>`
-      : `<tr>${r.map(x => `<td>${mixed(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      : `<tr>${r.map(x => `<td>${visCell(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
   }
   return '';
 }

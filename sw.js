@@ -1,6 +1,6 @@
 // Offline support. Pages and data are fetched fresh when online (so updates show up without reinstalling),
 // and served from the cache when offline.
-const CACHE = 'russian-tools-v4.0';
+const CACHE = 'russian-tools-v4.3';
 const FILES = [
   './',
   'bear_happy.png',
@@ -9,10 +9,12 @@ const FILES = [
   'css/app.css',
   'css/fonts.css',
   'data/bank.js',
+  'data/meanings.js',
   'data/names.js',
   'data/notes.js',
   'data/reading.js',
   'data/verbs.js',
+  'data/visuals.js',
   'exercises.html',
   'fonts/dm-sans-latin-400-italic.woff2',
   'fonts/dm-sans-latin-400-normal.woff2',
@@ -40,9 +42,13 @@ const FILES = [
   'icon.png',
   'index.html',
   'js/common.js',
+  'js/endings.js',
   'js/icons.js',
   'js/names-bank.js',
   'js/notes-view.js',
+  'js/picked.js',
+  'js/pictures.js',
+  'js/visuals.js',
   'manifest.json',
   'names.html',
   'notes.html',

@@ -10,16 +10,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Русский">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="css/fonts.css?v=4.0">
-<link rel="stylesheet" href="css/app.css?v=4.0">
+<link rel="stylesheet" href="css/fonts.css?v=4.3">
+<link rel="stylesheet" href="css/app.css?v=4.3">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="js/icons.js?v=4.0"></script>
-<script src="js/common.js?v=4.0"></script>
-<script src="data/bank.js?v=4.0"></script>
-<script src="data/notes.js?v=4.0"></script>
-<script src="js/notes-view.js?v=4.0"></script>
+<script src="js/icons.js?v=4.3"></script>
+<script src="js/common.js?v=4.3"></script>
+<script src="data/bank.js?v=4.3"></script>
+<script src="data/notes.js?v=4.3"></script>
+<script src="js/notes-view.js?v=4.3"></script>
+<script src="js/pictures.js?v=4.3"></script>
+<script src="js/endings.js?v=4.3"></script>
+<script src="data/meanings.js?v=4.3"></script>
+<script src="data/visuals.js?v=4.3"></script>
+<script src="js/visuals.js?v=4.3"></script>
+<script src="js/picked.js?v=4.3"></script>
 <script>
 // Question runner. #review = daily mix · #t-<topic> = one topic · #x-<type> = one exercise type · #t-<topic>-x-<type> = both.
 const TY = Object.fromEntries(TYPES.map(x => [x.id, x]));
@@ -47,49 +53,101 @@ function weight(it, sc) {
   return balance * scoreWeight(sc);
 }
 
+// ── Mixed rounds ── about one picture in four, and a limit on how much of a round any topic, type or way of answering can take.
+const picKind = i => i.p.fl ? 'flag' : i.p.tree ? 'tree' : i.p.clock ? 'clock' : i.p.pics ? i.topic : i.p.color ? 'color' : 'icon';
+const ADJ = i => i.type === 'okonch' || i.type === 'naob' || i.topic === 'prilag' || (i.e && i.e.k === 'a');
+// The word a question is about, so that one round doesn't ask кни`га three times.
+const wordOf = i => plain(i.e ? (i.e.n || i.e.w) : i.id.split(':').slice(2).join(':').replace(/(>en|<en|@pic)$/, '').replace(/^.*-(?=[а-яё])/i, '')).toLowerCase();
+function mixedRound() {
+  const order = (items, w) => weightedSample(items, items.length, i => i.id, NS, w), types = new Set(pool.map(i => i.type)).size;
+  const caps = topic ? { type: Math.max(3, Math.ceil(ROUND / types) + 1), topic: 99, pic: 99, adj: 99, typed: 10, write: 4 } : { type: 2, topic: 2, pic: 1, adj: 3, typed: 6, write: 2 };
+  const out = [], n = {}, seen = new Set(), words = new Set();
+  const count = k => n[k] || 0;
+  const tags = i => [['type', i.type === 'kartin' ? null : i.type], ['topic', i.topic], ['pic', i.type === 'kartin' ? picKind(i) : null], ['adj', ADJ(i) || null], ['typed', i.typed || i.write || null], ['write', i.write || null]].filter(t => t[1] !== null);
+  // slack loosens the limits when a small topic can't fill the round within them
+  const take = (list, upTo, slack) => { for (const i of list) {
+    if (out.length >= upTo) return;
+    if (seen.has(i.id) || (!slack && words.has(wordOf(i))) || tags(i).some(([k, v]) => count(k + v) >= caps[k] + slack)) continue;
+    out.push(i); seen.add(i.id); words.add(wordOf(i)); tags(i).forEach(([k, v]) => { n[k + v] = count(k + v) + 1; });
+  } };
+  const pics = pool.filter(i => i.type === 'kartin'), kinds = {};
+  pics.forEach(i => { const k = picKind(i); kinds[k] = (kinds[k] || 0) + 1; });
+  const np = Math.min(Math.round(ROUND / 4), Math.ceil(pics.length / 2)), pl = order(pics, (it, sc) => weight(it, sc) / Math.sqrt(kinds[picKind(it)]));
+  take(pl, np, 0); take(pl, np, 99);
+  const rest = order(pool.filter(i => i.type !== 'kartin'), weight);
+  for (const slack of [0, 1, 2, 4, 99]) take(rest, ROUND, slack);
+  take(pl, ROUND, 99);
+  // Shuffle so that the same kind of question doesn't come twice running, where possible.
+  const left = shuffle(out), run = [];
+  while (left.length) { const last = run[run.length - 1], k = left.findIndex(i => !last || (i.type !== last.type && i.topic !== last.topic)); run.push(...left.splice(k < 0 ? 0 : k, 1)); }
+  return run;
+}
 function start() {
-  round = weightedSample(pool, ROUND, i => i.id, NS, weight);
+  round = type ? weightedSample(pool, ROUND, i => i.id, NS, weight) : mixedRound();
   idx = 0; score = 0;
   show(); window.scrollTo(0, 0);
 }
 
-const gap = s => stress(s).replace('___', '<span class="gap"></span>');
+// {…} in a prompt is shown in red: the part being asked about.
+const hl = s => s.replace(/\{([^}]*)\}/g, '<span class="red">$1</span>');
+const gap = s => hl(stress(s)).replace('___', '<span class="gap"></span>');
+const writeIn = cls => `<input class="end-in ${cls}" id="end" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="ru" enterkeyhint="done" aria-label="answer">`;
 
+// An English word to put into Russian, or to stress, has its picture above it.
+const promptVisual = it => { const v = ['slova', 'udarenie'].includes(it.type) ? visual(it.o[it.a]) : ''; return v && !/v-num/.test(v) ? `<span class="pv">${v}</span>` : ''; };
 function promptHtml(it) {
   const p = it.p;
   let body = '';
   if (p.ticket) body += `<div class="ticket">${p.ticket.split(' · ').map(r => `<div>${esc(r)}</div>`).join('')}</div>`;
-  if (p.color) body += `<span class="swatch" style="background:${p.color}"></span>`;
+  const art = pictureHtml(p);
+  if (art) body += art;
+  else if (p.color) body += `<span class="swatch" style="background:${p.color}"></span>`;
   else if (p.flag) body += `<span class="flag ${p.dir === 'v' ? 'v' : 'h'}">${p.flag.map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
   else if (p.icon) body += `<span class="pic">${ICONS[p.icon] || ''}</span>`;
-  else if (p.lines) body += `<div class="lines">${p.lines.map(([sp, tx]) =>
-    `<div class="dl"><span class="sp">${stress(sp)}</span><span class="ru">${gap(tx)}</span></div>`).join('')}</div>`;
+  else if (p.lines) body += `<div class="lines${it.write ? ' wide' : ''}">${p.lines.map(([sp, tx]) =>
+    `<div class="dl"><span class="sp">${stress(sp)}</span><span class="ru">${it.write ? hl(stress(tx)).replace('___', writeIn(tx === '___' ? 'line' : 'word')) : gap(tx)}</span></div>`).join('')}</div>`;
   else if (p.hw) body += `<span class="hw">${esc(p.hw)}</span>`;
   else if (p.big) body += `<span class="big${p.big.length > 9 ? ' long' : ''}">${esc(p.big)}</span>`;
   else if (p.gap) { const [x, y] = p.gap.split('{}'), cut = x.lastIndexOf(' ') + 1;
     body += `<span class="ru gapline${plain(p.gap).length > 18 ? ' long' : ''}">${stress(x.slice(0, cut))}<span class="keep">${stress(x.slice(cut))}<input class="end-in" id="end" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="ru" enterkeyhint="done" aria-label="ending">${stress(y.match(/^[.,!?…]*/)[0])}</span>${stress(y.replace(/^[.,!?…]*/, ''))}</span>`; }
   else if (p.ru) body += `<span class="ru${plain(p.ru).length > 22 ? ' long' : ''}">${gap(p.ru)}</span>`;
-  else if (p.en) body += `<span class="en${p.en.length > 40 ? ' long' : ''}">${esc(p.en)}</span>`;
-  if (p.sub) body += `<span class="ctx">${t(p.sub)}</span>`;
+  else if (p.en) body += `<span class="en${p.en.length > 40 ? ' long' : ''}">${it.topic === 'cveta' ? dot(p.en, 'big') : promptVisual(it)}${mixed(p.en)}</span>`;
+  if (p.sub) body += `<span class="ctx${art || p.icon || p.color ? ' ask' : ''}">${it.e && it.e.k === 'a' && it.type === 'okonch' ? dot(it.e.w) : ''}${mixed(p.sub)}${['rod', 'mnozh'].includes(it.type) && p.ru ? visual(p.ru) : ''}</span>`;
+  if (it.write && p.into) body += writeIn('line');
   return body;
 }
 
 // Adjective endings use the adjectives notes; everything else uses its topic's notes.
-const NOTE_OF_TYPE = { okonch: 'prilag', net: 'est', verb: 'glagol', gde: 'gde', vin: 'hochu' };
+const NOTE_OF_TYPE = { okonch: 'prilag', net: 'est', verb: 'glagol', gde: 'gde', vin: 'hochu', mnozh: 'plural', naob: 'prilag' };
 const notesFor = it => NOTE_OF_TYPE[it.type] || it.topic;
+
+// Colour words: an English answer is shown as a circle, and the word appears once you have answered.
+function optHtml(it, o) {
+  if (it.topic === 'cveta' && COLORS_EN[o]) return `${dot(o, 'opt-dot')}<span class="late en">${esc(o)}</span>`;
+  return t(o);
+}
+// The picture for an answer. English answers get one straight away if they all have one; Russian ones only once you have answered.
+const PIC_TYPES = ['slova', 'kartin', 'zvuk', 'dialog', 'fraza', 'lishnee', 'propis', 'znaki', 'vin'];
+function optVisual(it, o) {
+  if (it.typed || it.write || !PIC_TYPES.includes(it.type) || COLORS_EN[o]) return '';
+  if (isRu(o)) return visual(o);
+  const ru = (MEAN[meanKey(o)] || '').split(',')[0];
+  return isRu(ru) ? visual(ru) : '';
+}
 
 function show() {
   const it = round[idx], ty = TY[it.type];
   const order = it.fixed ? it.o.map((_, i) => i) : shuffle(it.o.map((_, i) => i));
-  const one = it.o.some(o => plain(o).length > 11);
+  const vis = it.o.map(o => optVisual(it, o)), now = !isRu(it.o[0]) && vis.every(Boolean);
+  const one = it.o.some((o, i) => plain(o).length > 11 || (vis[i] && plain(o).length * 9.4 > 98 - visWidth(vis[i])));
   $('#app').innerHTML = header(title, `${idx + 1} / ${round.length}`, back[0], back[1]) + '<div class="track"><i></i></div>' + `
     <section class="box">
       ${sectionHead(idx + 1, ty.title, ty.ru, ty.instr)}
       <div class="prompt">${promptHtml(it)}</div>
-      ${it.typed ? `<div class="typed-hint" id="hint">Type the ending, then press Проверить.</div>
-      <div class="btns centre" id="checkrow"><button class="btn" id="check">${icon('tick')}Проверить</button></div>` : `
+      ${it.typed || it.write ? `<div class="typed-hint" id="hint">${it.typed ? 'Type the ending' : it.type === 'naob' ? 'Type the word' : 'Type the sentence'}, then press Проверить.</div>
+      <div class="btns centre" id="checkrow">${it.write ? '<button class="btn ghost" id="giveup">Не знаю</button>' : ''}<button class="btn" id="check">${icon('tick')}Проверить</button></div>` : `
       <div class="opts${one ? ' one' : ''}">
-        ${order.map((oi, k) => `<button class="opt" data-i="${oi}"><span class="l">${'abcd'[k]})</span>${t(it.o[oi])}</button>`).join('')}
+        ${order.map((oi, k) => `<button class="opt" data-i="${oi}"><span class="l">${'abcd'[k]})</span>${optHtml(it, it.o[oi])}${vis[oi] ? `<span class="ov${now ? '' : ' later'}">${vis[oi]}</span>` : ''}</button>`).join('')}
       </div>`}
       <div id="after"></div>
     </section>
@@ -98,10 +156,11 @@ function show() {
   setTrack((idx + 1) / round.length);
   $$('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
   if ($('#notesbtn')) $('#notesbtn').onclick = () => openNotes(notesFor(it));
-  if (it.typed) {
-    const inp = $('#end');
-    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); checkTyped(); } };
-    $('#check').onclick = checkTyped;
+  if (it.typed || it.write) {
+    const inp = $('#end'), check = it.write ? () => checkWritten(false) : checkTyped;
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+    $('#check').onclick = check;
+    if ($('#giveup')) $('#giveup').onclick = () => checkWritten(true);
     try { inp.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
 }
@@ -117,6 +176,7 @@ function checkTyped() {
   const want = norm(it.o[0]);
   const stemWord = norm(plain(it.p.gap.split('{}')[0]).split(/\s+/).pop());
   const ok = v === want || v === stemWord + want;
+  typedEnding = v.length > 3 && v.startsWith(stemWord) ? v.slice(stemWord.length) : v;
   inp.disabled = true; inp.blur();
   const shown = document.createElement('span');
   shown.className = 'end ' + (ok ? 'ok' : 'no');
@@ -125,6 +185,57 @@ function checkTyped() {
   inp.replaceWith(shown);
   $('#hint').remove(); $('#checkrow').remove();
   answer(ok ? 0 : -1);
+}
+
+// Whole answers: capitals, punctuation and ё / е don't matter; it.acc holds other answers that are also right.
+// In a sentence with a gap, the words around the gap may be typed too.
+const words = s => plain(s).toLowerCase().replace(/ё/g, 'е').replace(/[^а-я]+/g, ' ').trim();
+function accepted(it) {
+  const base = [it.o[0], ...(it.acc || [])].map(words), line = it.p.lines && it.p.lines.map(l => l[1]).find(x => x.includes('___'));
+  if (!line || line === '___') return base;
+  const [pre, post] = line.split('___').map(words), head = pre.split(' '), out = [];
+  base.forEach(b => { for (let k = 0; k <= head.length; k++) for (const end of ['', post]) out.push([...head.slice(k), b, end].filter(Boolean).join(' ')); });
+  return out;
+}
+let written = null, shownAnswer = '';
+function checkWritten(giveUp) {
+  const it = round[idx], inp = $('#end');
+  if (!inp || inp.disabled) return;
+  const raw = inp.value.trim(), v = words(raw);
+  if (!giveUp && /[a-z]/i.test(raw)) { $('#hint').innerHTML = '<span class="red">That looks like English letters: switch to the Russian keyboard.</span>'; inp.focus(); return; }
+  if (!giveUp && !v) { inp.focus(); return; }
+  const all = accepted(it), ok = !giveUp && all.includes(v);
+  inp.disabled = true; inp.blur();
+  written = ok || giveUp ? null : markWords(raw, [it.o[0], ...(it.acc || [])].map(words));
+  // Put back the version that was typed (with its stress marks), or the main answer.
+  const same = [it.o[0], ...(it.acc || [])].find(a => ` ${v} `.includes(` ${words(a)} `)) || it.o[0];
+  const shown = document.createElement('span');
+  shown.className = 'end ' + (ok ? 'ok' : 'no');
+  shownAnswer = ok ? same : it.o[0];
+  shown.innerHTML = stress(shownAnswer);
+  inp.replaceWith(shown);
+  $('#hint').remove(); $('#checkrow').remove();
+  answer(ok ? 0 : -1);
+}
+// The typed sentence with the words that don't fit in red, measured against the closest right answer.
+function markWords(raw, answers) {
+  const mine = raw.split(/\s+/), keep = answers.map(a => {
+    const left = a.split(' ');
+    return mine.map(w => words(w).split(' ').every(x => { const i = left.indexOf(x); if (i < 0) return false; left.splice(i, 1); return true; }));
+  }).sort((a, b) => b.filter(Boolean).length - a.filter(Boolean).length)[0];
+  return mine.map((w, i) => keep[i] ? esc(w) : `<span class="red">${esc(w)}</span>`).join(' ');
+}
+
+let typedEnding = '';
+// The ending of a picked option: the letters after the part it shares with the right answer.
+function wrongEnding(it, o) {
+  if (it.e.k === 'a') {
+    const w = plain(o).split(' ')[0], stem = plain(it.e.w).slice(0, -2);
+    return w.startsWith(stem) ? w.slice(stem.length) : '';
+  }
+  const w = plain(o);
+  if (it.e.pl && w === plain(it.e.pl)) return 'pl';
+  return w === plain(it.e.w) ? '=' : w.slice(nStem(it.e.w, it.e.t).length).slice(-1);
 }
 
 function answer(choice) {
@@ -138,21 +249,43 @@ function answer(choice) {
     if (i === it.a) b.classList.add('right'); else if (i === choice) b.classList.add('wrong');
   });
   const rows = [];
-  if (it.full) rows.push([ok ? 'Полностью' : 'Правильно', t(it.full)]);
+  if (written) rows.push(['Вы написали', `<span class="ru">${written}</span>`]);
+  written = null;
+  if (it.full && !it.write) rows.push([ok ? 'Полностью' : 'Правильно', t(it.full)]);
   if (it.pair) rows.push(['Пара', `${t(it.pair[0])}<br><span class="en">${esc(it.pair[1])}</span>`]);
-  const picked = !ok && !it.typed && it.o[choice], gl = picked && GLOSS[plain(picked).toLowerCase().replace(/[!.?]+$/, '')];
-  if (gl && !it.plain) rows.push(['Вы выбрали', `${t(picked)} <span class="en">— ${esc(gl)}</span>`]);
-  if (it.note) rows.push(['Заметка', t(it.note)]);
-  if (it.tr) rows.push(['Перевод', `<span class="en">${esc(it.tr)}</span>`]);
+  if (it.e) {
+    // Endings: what the wrong one was, the reasoning in steps, and the row of the table it follows.
+    const wrong = it.typed ? typedEnding : choice >= 0 && choice !== it.a ? wrongEnding(it, it.o[choice]) : '';
+    const why = ok ? '' : endingDiag(it.e, wrong);
+    if (why) rows.push(['Ваш ответ', `<span class="mix">${mixed(why)}</span>`]);
+    rows.push(['Почему', `<ol class="steps">${endingSteps(it.e).map(x => `<li>${mixed(x)}</li>`).join('')}</ol>`]);
+    rows.push([endingType(it.e), endingRow(it.e) + `<button class="tlink" type="button" id="tlink">Вся таблица</button>`]);
+  }
+  if (!ok && !it.typed && !it.write && choice >= 0) {
+    const row = pickedRow(it, it.o[choice]);
+    if (row) rows.unshift(['Вы выбрали', row]);
+  }
+  if (it.acc) rows.push(['Ещё можно', [it.o[0], ...it.acc].filter(x => x !== shownAnswer).map(t).join('<br>')]);
+  // Numbers written as words in the question, in figures.
+  const said = [it.p.ru, ...(it.p.lines || []).map(l => l[1]), it.full].filter(Boolean).join(' . ').replace(/[{}]/g, '').replace('___', it.o[it.a]);
+  if (/zvuk:sum/.test(it.id)) rows.push(['Цифрами', `<span class="num">${numbersIn(it.p.ru).map(x => x[1]).join(' + ')} = ${numbersIn(it.o[it.a])[0][1]}</span>`]);
+  else if (!/^chisla:slova|:udarenie:|:propis:/.test(it.id) && !it.p.big) {
+    const ns = [...new Map(numbersIn(said).map(x => [x[1], x])).values()];
+    if (ns.length) rows.push(['Цифрами', ns.map(([w, n]) => `${t(w)} <span class="num">= ${n}</span>`).join('<br>')]);
+  }
+  if (it.note) rows.push(['Заметка', `<span class="mix">${mixed(it.note)}</span>`]);
+  if (it.tr) rows.push(['Перевод', `<span class="en">${mixed(it.tr)}</span>`]);
   if (it.ex) { const [ru, en] = splitEx(it.ex); rows.push(['Пример', `${t(ru)}${en ? ` <span class="en">— ${esc(en)}</span>` : ''}`]); }
-  if (it.p.lines) rows.push(['Диалог', it.p.lines.map(([sp, tx]) => `<span class="red">${stress(sp)}</span> ${t(tx.replace('___', it.o[it.a]))}`).join('<br>')]);
+  if (it.p.lines && !it.write) rows.push(['Диалог', it.p.lines.map(([sp, tx]) => `<span class="red">${stress(sp)}</span> ${hl(t(tx.replace('___', it.o[it.a])))}`).join('<br>')]);
+  if (it.p.tree && !ok && choice >= 0 && treeIdOf(it.o[choice], it.p.tree)) $('.tree').outerHTML = treeSvg(it.p.tree, it.p.hi, treeIdOf(it.o[choice], it.p.tree));
   const last = idx === round.length - 1;
   $('#after').innerHTML = `
     <div class="fb ${ok ? 'ok' : 'no'}">${icon(ok ? 'tick' : 'cross')}<span>${ok ? 'Правильно!' : it.typed ? `The ending is ${t('-' + it.o[0])}` : `The answer is ${t(it.o[it.a])}`}</span></div>
     ${rows.length ? `<div class="info">${rows.map(([l, v]) => `<div><div class="lab">${l}</div><div class="val">${v}</div></div>`).join('')}</div>` : ''}
     <div class="btns"><button class="btn" id="next">${last ? 'Итог' : 'Дальше'}${icon('next')}</button></div>`;
   $('#next').onclick = next;
-  if (it.typed) $('#next').focus({ preventScroll: true });
+  if ($('#tlink')) $('#tlink').onclick = () => openNotes('tipy');
+  if (it.typed || it.write) $('#next').focus({ preventScroll: true });
   $('#next').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 

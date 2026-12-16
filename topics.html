@@ -10,17 +10,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Русский">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="css/fonts.css?v=4.0">
-<link rel="stylesheet" href="css/app.css?v=4.0">
+<link rel="stylesheet" href="css/fonts.css?v=4.3">
+<link rel="stylesheet" href="css/app.css?v=4.3">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="js/icons.js?v=4.0"></script>
-<script src="js/common.js?v=4.0"></script>
-<script src="data/bank.js?v=4.0"></script>
+<script src="js/icons.js?v=4.3"></script>
+<script src="js/common.js?v=4.3"></script>
+<script src="data/bank.js?v=4.3"></script>
 <script>
 // Темы: one row per topic (sheet), with progress.
-$('#app').innerHTML = header('Темы', '') + `<section class="box">${sectionHead(0, 'По темам', 'Выберите тему.', 'one topic per sheet')}
+$('#app').innerHTML = header('Темы', '') + card('notes.html#t-tipy', 'vocab', 'Таблица окончаний', 'Every noun and adjective ending on one page, by type.') + `<section class="box">${sectionHead(0, 'По темам', 'Выберите тему.', 'one topic per sheet')}
   <div class="list">${TOPICS.map((tp, n) => {
     const items = BANK.filter(i => i.topic === tp.id);
     return `<a class="item" href="topic.html#t-${tp.id}">
